@@ -8,8 +8,12 @@ const PORT = 5001;
 app.use(status());
 
 app.get("/", (req, res) => {
-    fs.readFile("./sample_100mb.txt", (err, data) => {
-        res.end(data);
+    const stream = fs.createReadStream("./sample_100mb.txt");
+    stream.on("data", (chunk) => {
+        res.write(chunk);
+    });
+    stream.on("end", () => {
+        res.end();
     });
 });
 
