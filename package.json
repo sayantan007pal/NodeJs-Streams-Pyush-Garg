@@ -1,0 +1,27 @@
+{
+  "name": "nodejs-streams-pyush-garg",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sayantan007pal/NodeJs-Streams-Pyush-Garg.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sayantan007pal/NodeJs-Streams-Pyush-Garg/issues"
+  },
+  "homepage": "https://github.com/sayantan007pal/NodeJs-Streams-Pyush-Garg#readme",
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-status-monitor": "^1.3.4",
+    "fs": "^0.0.1-security",
+    "nodemon": "^3.1.10"
+  }
+}
