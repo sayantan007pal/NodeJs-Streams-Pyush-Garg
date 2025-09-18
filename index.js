@@ -1,11 +1,18 @@
 const express = require('express');
 const fs = require('fs');
+const zlib = require('zlib');
 const status = require('express-status-monitor');
 
 const app = express();
 const PORT = 5001;
 
 app.use(status());
+
+//Stream read (sample_100mb.txt) -> gzip compress -> write to file (sample_100mb.zip)
+
+fs.createReadStream("./sample_100mb.txt").pipe(
+    zlib.createGzip()).pipe(fs.createWriteStream("sample_100mb.zip")
+);
 
 app.get("/", (req, res) => {
     const stream = fs.createReadStream("./sample_100mb.txt");
